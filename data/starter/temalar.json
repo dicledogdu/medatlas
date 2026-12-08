@@ -1,0 +1,78 @@
+{
+  "total_documents": 2000,
+  "total_topics": 10,
+  "topics": [
+    {
+      "rank": 1,
+      "name": "mortality / 95 / ci",
+      "documents": 400,
+      "percentage": 20.0,
+      "keywords": "mortality, 95, ci, 95 ci, risk, hr, cvd, associated, cardiovascular, cohort"
+    },
+    {
+      "rank": 2,
+      "name": "stroke / cognitive / 95",
+      "documents": 379,
+      "percentage": 18.95,
+      "keywords": "stroke, cognitive, 95, patients, ci, association, risk, adults, associated, study"
+    },
+    {
+      "rank": 3,
+      "name": "health / care / implementation",
+      "documents": 278,
+      "percentage": 13.9,
+      "keywords": "health, care, implementation, community, healthcare, review, policy, diabetes, diseases, primary"
+    },
+    {
+      "rank": 4,
+      "name": "cancer / mortality / cause",
+      "documents": 225,
+      "percentage": 11.25,
+      "keywords": "cancer, mortality, cause, patients, death, age, trends, risk, disease, years"
+    },
+    {
+      "rank": 5,
+      "name": "metabolic / evidence / review",
+      "documents": 184,
+      "percentage": 9.2,
+      "keywords": "metabolic, evidence, review, disease, dysfunction, cardiovascular, mechanisms, exposure, effects, immune"
+    },
+    {
+      "rank": 6,
+      "name": "diabetes / dietary / intake",
+      "documents": 151,
+      "percentage": 7.55,
+      "keywords": "diabetes, dietary, intake, type diabetes, type, food, t2dm, consumption, 95, risk"
+    },
+    {
+      "rank": 7,
+      "name": "risk / hypertension / hf",
+      "documents": 150,
+      "percentage": 7.5,
+      "keywords": "risk, hypertension, hf, factors, prediction, risk factors, af, women, bmi, cardiovascular"
+    },
+    {
+      "rank": 8,
+      "name": "research / ai / health",
+      "documents": 102,
+      "percentage": 5.1,
+      "keywords": "research, ai, health, evidence, clinical, review, studies, systematic, bibliometric, reviews"
+    },
+    {
+      "rank": 9,
+      "name": "obesity / weight / bmi",
+      "documents": 80,
+      "percentage": 4.0,
+      "keywords": "obesity, weight, bmi, health, overweight, cost, life, costs, prevalence, obesity related"
+    },
+    {
+      "rank": 10,
+      "name": "covid / covid 19 / 19",
+      "documents": 51,
+      "percentage": 2.55,
+      "keywords": "covid, covid 19, 19, pandemic, vaccination, influenza, patients, cov, 19 pandemic, sars cov"
+    }
+  ],
+  "method": "TF-IDF + MiniBatchKMeans; isimler kümenin en güçlü terimlerinden üretilir",
+  "generated_at": "2026-12-08T12:18:05.245082+00:00"
+}

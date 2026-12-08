@@ -1,9 +1,8 @@
 import pandas as pd
 import chromadb
-from langchain.prompts import PromptTemplate
-from langchain.llms.ollama import Ollama
-from langchain.callbacks.manager import CallbackManager
-from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
+from langchain_core.prompts import PromptTemplate
+from langchain_ollama import OllamaLLM
+from langchain_core.callbacks import StreamingStdOutCallbackHandler
 import os
 
 class HealthResearchAnalyzer:
@@ -11,7 +10,7 @@ class HealthResearchAnalyzer:
     Sağlık alanında araştırma boşluğu ve trendleri tespit eden RAG sistem
     """
     
-    def __init__(self, chromadb_path="./chromadb_data", model_name="mistral"):
+    def __init__(self, chromadb_path="./chromadb_data", model_name=None):
         """
         RAG sistemi başlat
         
@@ -23,6 +22,7 @@ class HealthResearchAnalyzer:
         print("🔄 AŞAMA 3: RAG + LLM KURULUMU")
         print("=" * 70)
         
+        model_name = model_name or os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
         self.model_name = model_name
         self.chromadb_path = chromadb_path
         
@@ -43,14 +43,14 @@ class HealthResearchAnalyzer:
         print(f"   📌 Not: Ollama'nın çalıştığını kontrol et (ollama serve)")
         
         try:
-            self.llm = Ollama(
+            self.llm = OllamaLLM(
                 model=model_name,
-                callback_manager=CallbackManager([StreamingStdOutCallbackHandler()])
+                callbacks=[StreamingStdOutCallbackHandler()]
             )
             print(f"   ✓ LLM modeli hazır: {model_name}")
         except Exception as e:
             print(f"   ❌ LLM hata: {e}")
-            print(f"   💡 Çözüm: Önce 'ollama run mistral' komutunu çalıştır")
+            print(f"   💡 Çözüm: Önce 'ollama run qwen3:4b-instruct' komutunu çalıştır")
             self.llm = None
         
         # Prompt şablonları
@@ -293,7 +293,7 @@ Sadece verilen metinler için analiz yap."""
 3. **Doğrulama ve Test** - Uzman kontrol
 
 ### 📌 Önemli Notlar:
-- Ollama'nın çalışması zorunlu: `ollama run mistral`
+- Ollama'nın çalışması zorunlu: `ollama run qwen3:4b-instruct`
 - ChromaDB kalıcı hale getirmek için: embedding.py'yi PersistentClient ile güncelle
 - Daha iyi sonuçlar için: Prompt'ları sağlık terminolojisine göre özelleştir
 """)
@@ -307,7 +307,7 @@ def main():
     print("\n📌 AŞAMA 3: RAG + LLM BAŞLATILIYOR\n")
     
     # Sistem başlat
-    analyzer = HealthResearchAnalyzer(model_name="mistral")
+    analyzer = HealthResearchAnalyzer()
     
     # Test araması
     print("\n5️⃣  Test araması yapılıyor...")
@@ -343,7 +343,7 @@ def main():
 
 ⚠️  ÖNEMLİ: Ollama'nın çalıştığını kontrol et:
    1. Yeni terminal aç
-   2. 'ollama run mistral' komutunu çalıştır
+   2. 'ollama run qwen3:4b-instruct' komutunu çalıştır
    3. Sonra bu scripti çalıştır
 """)
 

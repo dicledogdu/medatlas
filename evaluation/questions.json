@@ -1,0 +1,32 @@
+{
+  "version": "pilot-1",
+  "status": "development pilot; not an expert-validated gold standard",
+  "grading": {"2":"Directly addresses both the disease/population and the requested method or outcome", "1":"Relevant background or only one part of the question", "0":"Unrelated, or a different disease/method despite shared terms"},
+  "queries": [
+    {"id":"q01","language":"en","query":"machine learning mammography breast cancer detection","criterion":"Breast cancer detection using machine learning on mammograms; other imaging is partial."},
+    {"id":"q02","language":"en","query":"circulating tumor DNA liquid biopsy lung cancer early detection","criterion":"ctDNA/liquid biopsy for early lung cancer detection; treatment monitoring alone is partial."},
+    {"id":"q03","language":"en","query":"GLP-1 receptor agonists cardiovascular outcomes obesity","criterion":"GLP-1 treatment and cardiovascular outcomes in obesity; glucose control alone is partial."},
+    {"id":"q04","language":"en","query":"continuous glucose monitoring type 1 diabetes adults","criterion":"CGM in adults with type 1 diabetes; type 2 or pediatric-only studies are partial."},
+    {"id":"q05","language":"en","query":"home blood pressure telemonitoring hypertension control","criterion":"Remote or home BP monitoring for hypertension management, not generic telemedicine."},
+    {"id":"q06","language":"en","query":"SGLT2 inhibitors heart failure preserved ejection fraction","criterion":"SGLT2 treatment for HFpEF; reduced-EF or renal-only evidence is partial."},
+    {"id":"q07","language":"en","query":"atrial fibrillation anticoagulation elderly bleeding risk","criterion":"Anticoagulation and bleeding in elderly AF populations; stroke alone is partial."},
+    {"id":"q08","language":"en","query":"Alzheimer disease early diagnosis amyloid tau biomarkers","criterion":"Amyloid/tau biomarkers for early Alzheimer diagnosis, not only late-stage treatment."},
+    {"id":"q09","language":"en","query":"Parkinson disease deep brain stimulation motor symptoms","criterion":"DBS and motor outcomes in Parkinson disease; non-invasive stimulation is partial."},
+    {"id":"q10","language":"en","query":"home telerehabilitation after stroke motor recovery","criterion":"Remote/home rehabilitation for post-stroke motor function; clinic-only rehabilitation is partial."},
+    {"id":"q11","language":"en","query":"cognitive behavioral therapy adolescent depression","criterion":"CBT for adolescent depression; adult-only or non-CBT interventions are partial."},
+    {"id":"q12","language":"en","query":"postpartum depression screening primary care","criterion":"Screening postpartum depression in primary/community care; prevalence alone is partial."},
+    {"id":"q13","language":"en","query":"gestational diabetes offspring childhood obesity","criterion":"Maternal gestational diabetes and later childhood/offspring obesity."},
+    {"id":"q14","language":"en","query":"neonatal sepsis antibiotic stewardship neonatal intensive care","criterion":"Antibiotic stewardship or rational antibiotic use for neonatal sepsis in NICU."},
+    {"id":"q15","language":"en","query":"vaccine hesitancy public health communication interventions","criterion":"Communication interventions addressing vaccine hesitancy; descriptive surveys are partial."},
+    {"id":"q16","language":"en","query":"long COVID fatigue rehabilitation","criterion":"Rehabilitation for fatigue after COVID; acute COVID management is partial or irrelevant."},
+    {"id":"q17","language":"en","query":"hospital antimicrobial stewardship antibiotic resistance infections","criterion":"Hospital stewardship and antibiotic resistance or infection outcomes."},
+    {"id":"q18","language":"en","query":"rheumatoid arthritis JAK inhibitor safety cardiovascular risk","criterion":"JAK inhibitor safety/CV risk in RA; efficacy alone or unrelated biologics are partial."},
+    {"id":"q19","language":"en","query":"federated learning multicenter medical imaging privacy","criterion":"Privacy-preserving federated learning across institutions for medical imaging."},
+    {"id":"q20","language":"en","query":"external validation artificial intelligence diagnostic models systematic review","criterion":"Review of external validation/generalizability of diagnostic AI; internal accuracy alone is partial."},
+    {"id":"q21","language":"tr","query":"mamografide makine öğrenmesi ile meme kanseri tespiti","pair":"q01","criterion":"Same criterion as q01; evaluate Turkish-to-English retrieval transfer."},
+    {"id":"q22","language":"tr","query":"kalp yetersizliğinde korunmuş ejeksiyon fraksiyonu ve SGLT2 inhibitörleri","pair":"q06","criterion":"Same criterion as q06; evaluate Turkish-to-English retrieval transfer."},
+    {"id":"q23","language":"tr","query":"inme sonrası evde telerehabilitasyon ve motor iyileşme","pair":"q10","criterion":"Same criterion as q10; evaluate Turkish-to-English retrieval transfer."},
+    {"id":"q24","language":"tr","query":"birinci basamakta doğum sonrası depresyon taraması","pair":"q12","criterion":"Same criterion as q12; evaluate Turkish-to-English retrieval transfer."},
+    {"id":"q25","language":"tr","query":"hastanede antibiyotik yönetimi ve antimikrobiyal direnç","pair":"q17","criterion":"Same criterion as q17; evaluate Turkish-to-English retrieval transfer."}
+  ]
+}

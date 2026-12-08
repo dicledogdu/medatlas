@@ -2,9 +2,13 @@
 
 from Bio import Entrez
 import time
+import os
+from dotenv import load_dotenv
 
-Entrez.email = "maintainer@example.invalid"
-Entrez.api_key = None   # API key'in varsa buraya koy (limit artar)
+load_dotenv()
+
+Entrez.email = os.environ.get("NCBI_EMAIL", "")
+Entrez.api_key = os.environ.get("NCBI_API_KEY")
 Entrez.timeout = 30     # Timeout 30 saniye
 
 

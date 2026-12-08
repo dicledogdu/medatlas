@@ -11,6 +11,7 @@ Sistem, sağlık alanının dışında başka alanlara da uyarlanabilir
 from typing import List, Dict, Any, Optional
 from dataclasses import dataclass, field
 from enum import Enum
+import os
 
 
 class DomainType(Enum):
@@ -75,7 +76,7 @@ class DomainConfig:
     theme_keywords: Dict[str, List[str]] = field(default_factory=dict)
     
     # LLM ayarları (opsiyonel)
-    llm_model: str = "mistral"
+    llm_model: str = field(default_factory=lambda: os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"))
     use_rag: bool = True
 
 
@@ -130,7 +131,7 @@ HEALTH_CONFIG = DomainConfig(
         "Genetik ve Genomik": ["genomic", "genetic", "gene therapy"],
     },
     
-    llm_model="mistral",
+    llm_model=os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
     use_rag=True
 )
 
@@ -169,7 +170,7 @@ AI_CONFIG = DomainConfig(
     min_paper_threshold=150,
     num_themes=12,
     
-    llm_model="mistral",
+    llm_model=os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
     use_rag=True
 )
 
@@ -203,7 +204,7 @@ ECONOMICS_CONFIG = DomainConfig(
     min_paper_threshold=100,
     num_themes=10,
     
-    llm_model="mistral",
+    llm_model=os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
     use_rag=True
 )
 
@@ -237,7 +238,7 @@ ENVIRONMENTAL_CONFIG = DomainConfig(
     min_paper_threshold=150,
     num_themes=12,
     
-    llm_model="mistral",
+    llm_model=os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct"),
     use_rag=True
 )
 

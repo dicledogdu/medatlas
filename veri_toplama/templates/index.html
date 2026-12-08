@@ -1,262 +1,253 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏥 Sağlık Araştırması AI Sistemi</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
-    <link rel="stylesheet" href="/static/styles.css">
-</head>
-<body>
-    <!-- HEADER -->
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>MedAtlas — Health Literature</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("medatlas-theme") ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light");
+      } catch {}
+    </script>
+    <link rel="icon" href="/static/favicon.svg" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
     <header class="header">
-        <div class="header-content">
-            <h1>🏥 Sağlık Araştırması AI Sistemi</h1>
-            <p class="subtitle">8.999 makale üzerinde Semantic Arama, Tema Analizi ve Araştırma Boşluğu Tespiti</p>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M<span>+</span></div>
+        <div>
+          <h1>MedAtlas</h1>
+          <p data-i18n="tagline"></p>
         </div>
-        <div id="status" class="status">
-            <span id="status-indicator" class="indicator loading"></span>
-            <span id="status-text">Yükleniyor...</span>
-        </div>
+      </div>
+      <div class="preferences">
+        <label
+          class="sr-only"
+          for="language-select"
+          data-i18n="language"
+        ></label>
+        <select id="language-select">
+          <option value="en" selected>English</option>
+          <option value="tr">Türkçe</option>
+        </select>
+        <button
+          id="theme-toggle"
+          class="button secondary"
+          type="button"
+          aria-pressed="false"
+        ></button>
+      </div>
     </header>
-
-    <!-- NAV TABS -->
-    <nav class="tabs">
-        <button class="tab-button active" data-tab="search">🔍 Makale Ara</button>
-        <button class="tab-button" data-tab="themes">🎯 Temalar</button>
-        <button class="tab-button" data-tab="gaps">⚠️ Araştırma Boşlukları</button>
-        <button class="tab-button" data-tab="statistics">📊 İstatistikler</button>
-        <button class="tab-button" data-tab="about">ℹ️ Hakkında</button>
-    </nav>
-
-    <!-- MAIN CONTENT -->
-    <div class="container">
-
-        <!-- TAB 1: SEARCH -->
-        <div id="search" class="tab-content active">
-            <div class="search-section">
-                <h2>Makale Arama & AI Rapor Oluşturma</h2>
-                <p class="section-desc">Semantik olarak benzer makaleleri bulun veya LLM ile araştırma boşluğu raporu oluşturun</p>
-                
-                <div class="search-box">
-                    <input 
-                        type="text" 
-                        id="search-input" 
-                        placeholder="Örn: artificial intelligence healthcare, machine learning diagnosis..."
-                        class="search-input"
-                    >
-                    <button id="search-button" class="btn btn-primary">🔍 ARA</button>
-                    <button id="report-button" class="btn btn-secondary">🤖 AI RAPOR OLUŞTUR</button>
-                </div>
-
-                <div class="search-options">
-                    <label>Sonuç Sayısı:</label>
-                    <select id="result-count" class="select-input">
-                        <option value="5">5 sonuç</option>
-                        <option value="10" selected>10 sonuç</option>
-                        <option value="20">20 sonuç</option>
-                        <option value="50">50 sonuç</option>
-                    </select>
-                </div>
-
-                <div id="ai-report" class="ai-report" style="display:none;">
-                    <!-- AI raporu buraya gelecek -->
-                </div>
-
-                <div id="search-results" class="search-results">
-                    <!-- Sonuçlar buraya gelecek -->
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 2: THEMES -->
-        <div id="themes" class="tab-content">
-            <div class="themes-section">
-                <h2>Araştırma Temaları</h2>
-                <p class="section-desc">Tespit edilen 15 ana tema ve makale dağılımı</p>
-                
-                <div id="themes-container" class="themes-container">
-                    <!-- Temalar buraya gelecek -->
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 3: RESEARCH GAPS -->
-        <div id="gaps" class="tab-content">
-            <div class="gaps-section">
-                <h2>⚠️ Araştırma Boşlukları</h2>
-                <p class="section-desc">Yapay Zekanın Sağlık Alanındaki Açıkları - Hangi Alanlara Daha Fazla Araştırma Gerekli</p>
-                
-                <div id="gaps-overview" class="gaps-overview">
-                    <!-- Özet buraya gelecek -->
-                </div>
-
-                <div class="gaps-content">
-                    <div class="gaps-column">
-                        <h3>🔴 Kritik Boşluklar</h3>
-                        <div id="critical-gaps" class="gaps-list">
-                            <!-- Kritik boşluklar buraya gelecek -->
-                        </div>
-                    </div>
-
-                    <div class="gaps-column">
-                        <h3>🟡 Yüksek Öncelikli Boşluklar</h3>
-                        <div id="high-gaps" class="gaps-list">
-                            <!-- Yüksek öncelikli boşluklar buraya gelecek -->
-                        </div>
-                    </div>
-
-                    <div class="gaps-column">
-                        <h3>🟢 İyi Araştırılmış Alanlar</h3>
-                        <div id="strong-areas" class="gaps-list">
-                            <!-- İyi araştırılmış alanlar buraya gelecek -->
-                        </div>
-                    </div>
-                </div>
-
-                <div class="gaps-chart">
-                    <h3>Araştırma Kapsamı</h3>
-                    <div id="gaps-chart-container" class="chart-container">
-                        <!-- Grafik buraya gelecek -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 3: STATISTICS -->
-        <div id="statistics" class="tab-content">
-            <div class="statistics-section">
-                <h2>Sistem İstatistikleri</h2>
-                <p class="section-desc">Genel bilgiler ve detaylı grafikler</p>
-                
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-icon">📚</div>
-                        <div class="stat-content">
-                            <div class="stat-label">Toplam Makale</div>
-                            <div id="stat-papers" class="stat-value">-</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">🎯</div>
-                        <div class="stat-content">
-                            <div class="stat-label">Tema Sayısı</div>
-                            <div id="stat-themes" class="stat-value">-</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">🔬</div>
-                        <div class="stat-content">
-                            <div class="stat-label">Embedding Boyutu</div>
-                            <div id="stat-embedding" class="stat-value">-</div>
-                        </div>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon">💾</div>
-                        <div class="stat-content">
-                            <div class="stat-label">Veritabanı</div>
-                            <div id="stat-database" class="stat-value">-</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="chart-section">
-                    <h3>📊 Tema Dağılımı (Pasta Grafik)</h3>
-                    <div id="pie-chart" class="chart-container pie-chart">
-                        <!-- Pie chart buraya gelecek -->
-                    </div>
-                </div>
-
-                <div class="chart-section">
-                    <h3>📈 Top 10 Temalar (Makale Sayısı)</h3>
-                    <div id="bar-chart" class="chart-container bar-chart-wrapper">
-                        <!-- Bar chart buraya gelecek -->
-                    </div>
-                </div>
-
-                <div class="chart-section">
-                    <h3>📅 Zaman Serisi - Makale Yılları (2010-2025)</h3>
-                    <div id="timeline-chart" class="chart-container">
-                        <!-- Timeline chart buraya gelecek -->
-                    </div>
-                </div>
-
-                <div class="chart-section">
-                    <h3>📊 Kaynak Dağılımı</h3>
-                    <div id="source-chart" class="chart-container">
-                        <!-- Source distribution buraya gelecek -->
-                    </div>
-                </div>
-
-                <div id="distribution" class="distribution">
-                    <!-- Dağılım buraya gelecek -->
-                </div>
-            </div>
-        </div>
-
-        <!-- TAB 4: ABOUT -->
-        <div id="about" class="tab-content">
-            <div class="about-section">
-                <h2>Sistem Hakkında</h2>
-                
-                <div class="about-content">
-                    <h3>🏗️ Mimari</h3>
-                    <p>
-                        Bu sistem 4 aşamada geliştirilmiştir:
-                    </p>
-                    <ul>
-                        <li><strong>AŞAMA 1:</strong> PubMed, arXiv, CrossRef'ten 8.999 makale toplanması</li>
-                        <li><strong>AŞAMA 2:</strong> all-MiniLM-L6-v2 modeli ile vektörleştirme ve ChromaDB'ye depolama</li>
-                        <li><strong>AŞAMA 3:</strong> LangChain + Ollama ile RAG sistemi kurulması</li>
-                        <li><strong>AŞAMA 4:</strong> TF-IDF + K-Means ile 15 tema tespit edilmesi</li>
-                    </ul>
-
-                    <h3>🔧 Teknolojiler</h3>
-                    <ul>
-                        <li><strong>Backend:</strong> FastAPI, Uvicorn</li>
-                        <li><strong>Vector DB:</strong> ChromaDB (Persistent)</li>
-                        <li><strong>Embedding:</strong> Sentence-Transformers</li>
-                        <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (Vanilla)</li>
-                        <li><strong>LLM:</strong> Ollama + Mistral 7B</li>
-                    </ul>
-
-                    <h3>📊 Veri Kaynakları</h3>
-                    <ul>
-                        <li><strong>PubMed:</strong> 4.999 makale (55.5%)</li>
-                        <li><strong>arXiv:</strong> 2.500 makale (27.8%)</li>
-                        <li><strong>CrossRef:</strong> 1.500 makale (16.7%)</li>
-                    </ul>
-
-                    <h3>🎯 Özellikler</h3>
-                    <ul>
-                        <li>✅ Semantic makale arama (cosine similarity)</li>
-                        <li>✅ 15 ana tema otomatik tespiti</li>
-                        <li>✅ Araştırma boşluğu analizi</li>
-                        <li>✅ Trend analizi</li>
-                        <li>✅ Responsive web arayüzü</li>
-                    </ul>
-
-                    <h3>📝 Proje</h3>
-                    <p>
-                        <strong>TÜBİTAK 2209-A</strong> bilimsel araştırma projesinin parçası<br>
-                        <strong>Tarih:</strong> 2024-2025<br>
-                        <strong>Hedef:</strong> Sağlık araştırması veritabanı oluşturma ve AI destekli analiz
-                    </p>
-                </div>
-            </div>
-        </div>
-
+    <div class="system-strip">
+      <span id="status-text" role="status"></span
+      ><span id="llm-status" role="status"></span
+      ><button
+        id="refresh-status"
+        type="button"
+        class="button secondary"
+        data-i18n="refresh"
+      ></button>
     </div>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <p>&copy; 2024-2025 TÜBİTAK 2209-A Projesi | Sağlık Araştırması AI Sistemi</p>
-    </footer>
-
-    <!-- JavaScript -->
-    <script src="/static/app.js"></script>
-</body>
+    <nav class="tabs" aria-label="MedAtlas" role="tablist">
+      <button
+        class="tab-button active"
+        role="tab"
+        id="tab-search"
+        aria-controls="search"
+        tabindex="0"
+        data-tab="search"
+        data-i18n="searchTab"
+        aria-selected="true"
+      ></button>
+      <button
+        class="tab-button"
+        role="tab"
+        id="tab-themes"
+        aria-controls="themes"
+        tabindex="-1"
+        data-tab="themes"
+        data-i18n="themesTab"
+        aria-selected="false"
+      ></button>
+      <button
+        class="tab-button"
+        role="tab"
+        id="tab-gaps"
+        aria-controls="gaps"
+        tabindex="-1"
+        data-tab="gaps"
+        data-i18n="gapsTab"
+        aria-selected="false"
+      ></button>
+      <button
+        class="tab-button"
+        role="tab"
+        id="tab-statistics"
+        aria-controls="statistics"
+        tabindex="-1"
+        data-tab="statistics"
+        data-i18n="statsTab"
+        aria-selected="false"
+      ></button>
+      <button
+        class="tab-button"
+        role="tab"
+        id="tab-about"
+        aria-controls="about"
+        tabindex="-1"
+        data-tab="about"
+        data-i18n="aboutTab"
+        aria-selected="false"
+      ></button>
+    </nav>
+    <main class="container">
+      <section
+        role="tabpanel"
+        aria-labelledby="tab-search"
+        id="search"
+        class="tab-content active"
+      >
+        <div class="section-heading">
+          <span class="eyebrow" data-i18n="literature"></span>
+          <h2 id="search-heading" data-i18n="searchTitle"></h2>
+          <p data-i18n="searchDescription"></p>
+        </div>
+        <form id="search-form" class="panel">
+          <label for="search-input" data-i18n="queryLabel"></label>
+          <div class="search-box">
+            <input
+              id="search-input"
+              type="search"
+              maxlength="1000"
+              required
+              data-placeholder="placeholder"
+            /><button
+              id="search-button"
+              class="button primary"
+              data-i18n="searchAction"
+            ></button>
+          </div>
+          <div class="search-options">
+            <label for="result-count" data-i18n="resultCount"></label
+            ><select id="result-count">
+              <option>5</option>
+              <option selected>10</option>
+              <option>20</option>
+              <option>50</option></select
+            ><label for="report-count" data-i18n="reportCount"></label
+            ><select id="report-count">
+              <option>3</option>
+              <option>5</option>
+              <option selected>8</option>
+              <option>12</option></select
+            ><button
+              id="report-button"
+              class="button secondary"
+              type="button"
+              data-i18n="reportAction"
+            ></button>
+          </div>
+          <p class="hint" data-i18n="languageNote"></p>
+        </form>
+        <div id="search-feedback" role="status" aria-live="polite"></div>
+        <div id="search-results"></div>
+        <article id="ai-report" class="panel" hidden></article>
+      </section>
+      <section
+        role="tabpanel"
+        aria-labelledby="tab-themes"
+        id="themes"
+        class="tab-content"
+        hidden
+      >
+        <div class="section-heading">
+          <h2 data-i18n="themesTitle"></h2>
+          <p data-i18n="themesDescription"></p>
+        </div>
+        <div id="themes-container" class="card-grid"></div>
+      </section>
+      <section
+        role="tabpanel"
+        aria-labelledby="tab-gaps"
+        id="gaps"
+        class="tab-content"
+        hidden
+      >
+        <div class="section-heading">
+          <h2 data-i18n="gapsTitle"></h2>
+          <p data-i18n="gapsDescription"></p>
+        </div>
+        <div class="notice" data-i18n="gapCaution"></div>
+        <div id="gaps-overview" class="stats-grid"></div>
+        <div id="gaps-container" class="card-grid"></div>
+      </section>
+      <section
+        role="tabpanel"
+        aria-labelledby="tab-statistics"
+        id="statistics"
+        class="tab-content"
+        hidden
+      >
+        <div class="section-heading">
+          <h2 data-i18n="statsTitle"></h2>
+          <p data-i18n="statsDescription"></p>
+        </div>
+        <div id="statistics-summary" class="stats-grid"></div>
+        <div class="chart-grid">
+          <article class="panel">
+            <h3 data-i18n="themeChart"></h3>
+            <div id="theme-chart"></div>
+          </article>
+          <article class="panel">
+            <h3 data-i18n="sourceChart"></h3>
+            <div id="source-chart"></div>
+          </article>
+          <article class="panel wide">
+            <h3 data-i18n="yearChart"></h3>
+            <div id="timeline-chart"></div>
+          </article>
+        </div>
+      </section>
+      <section
+        role="tabpanel"
+        aria-labelledby="tab-about"
+        id="about"
+        class="tab-content"
+        hidden
+      >
+        <div class="section-heading">
+          <h2 data-i18n="aboutTitle"></h2>
+          <p data-i18n="aboutDescription"></p>
+        </div>
+        <div class="card-grid">
+          <article class="panel">
+            <h3 data-i18n="methodTitle"></h3>
+            <p data-i18n="methodBody"></p>
+          </article>
+          <article class="panel">
+            <h3 data-i18n="ollamaTitle"></h3>
+            <p data-i18n="ollamaBody"></p>
+            <p id="about-model" class="hint"></p>
+          </article>
+          <article class="panel">
+            <h3 data-i18n="dataTitle"></h3>
+            <p data-i18n="dataBody"></p>
+            <div id="about-sources"></div>
+          </article>
+          <article class="panel">
+            <h3 data-i18n="limitsTitle"></h3>
+            <p data-i18n="limitsBody"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer>MedAtlas · TÜBİTAK 2209-A <span data-i18n="footer"></span></footer>
+  </body>
 </html>

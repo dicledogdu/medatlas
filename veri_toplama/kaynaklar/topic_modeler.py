@@ -2,10 +2,9 @@ import pandas as pd
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.cluster import KMeans
-from sentence_transformers import SentenceTransformer
-import matplotlib.pyplot as plt
 import json
 import os
+from pathlib import Path
 from collections import Counter
 
 class HealthTopicModeler:
@@ -14,7 +13,7 @@ class HealthTopicModeler:
     Sağlık makalelerinden ana temalar çıkart
     """
     
-    def __init__(self, csv_path="veriler/makaleler_tum_kaynaklar_20251124_231307.csv", chromadb_path="./chromadb_data"):
+    def __init__(self, csv_path=None, chromadb_path=None):
         """
         Topic modeler başlat
         
@@ -26,6 +25,10 @@ class HealthTopicModeler:
         print("🔄 AŞAMA 4: KONU MODELLEME (BERTOPIC ALTERNATİFİ)")
         print("=" * 70)
         
+        base = Path(__file__).resolve().parents[1]
+        csv_path = csv_path or str(base / "veriler/makaleler_tum_kaynaklar.csv")
+        chromadb_path = chromadb_path or str(base / "chromadb_data")
+        self.df = None
         self.csv_path = csv_path
         self.chromadb_path = chromadb_path
         self.topics = []
@@ -59,11 +62,6 @@ class HealthTopicModeler:
         self.df = self.df[self.df['abstract'].str.len() > 50]
         print(f"   ✓ Temizleme sonrası: {len(self.df)} makale")
         
-        # Embedding modeli yükle
-        print("\n2️⃣  Embedding modeli yükleniyor...")
-        self.embedding_model = SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')
-        print("   ✓ Model yüklendi (all-MiniLM-L6-v2)")
-    
     def extract_topics(self, n_topics=15, n_words=15):
         """
         K-Means + TF-IDF ile ana temaları çıkart
@@ -129,23 +127,7 @@ class HealthTopicModeler:
         print(f"\n4️⃣  Temalar analiz ediliyor...")
         
         # Tema isimleri (keywords'ten otomatik)
-        theme_names = {
-            0: "AI ve Makine Öğrenmesi",
-            1: "Klinik Uygulamalar",
-            2: "Tanı ve Teşhis",
-            3: "Genomik ve Genetik",
-            4: "Enfeksiyöz Hastalıklar",
-            5: "İlaç Geliştirme",
-            6: "Kanser Araştırması",
-            7: "Nöroloji ve Beyin",
-            8: "Kardiyoloji",
-            9: "Metabolik Hastalıklar",
-            10: "COVID-19 ve Pandemi",
-            11: "Veri Tabanları ve Bilginomics",
-            12: "Görüntü İşleme ve Radyoloji",
-            13: "Terapötik Yaklaşımlar",
-            14: "Epidemiyoloji"
-        }
+
         
         analysis = {
             'total_documents': len(self.df),
@@ -154,7 +136,7 @@ class HealthTopicModeler:
         }
         
         for i, topic in enumerate(self.topics):
-            topic_name = theme_names.get(i, f"Tema {i}")
+            topic_name = " / ".join(topic["words"][:3])
             analysis['topics'].append({
                 'rank': i + 1,
                 'name': topic_name,
@@ -178,7 +160,7 @@ class HealthTopicModeler:
         yearly_trends = {}
         
         for year in sorted(self.df['year'].unique()):
-            if pd.isna(year) or year < 2010:  # Eksik veya eski yılları atla
+            if pd.isna(year):  # Eksik veya eski yılları atla
                 continue
             
             year_mask = self.df['year'] == year
@@ -241,26 +223,10 @@ class HealthTopicModeler:
         report.append("| Sıra | Tema | Makale | Yüzde | Anahtar Kelimeler |\n")
         report.append("|------|------|--------|-------|-------------------|\n")
         
-        theme_names = {
-            0: "AI ve Makine Öğrenmesi",
-            1: "Klinik Uygulamalar",
-            2: "Tanı ve Teşhis",
-            3: "Genomik ve Genetik",
-            4: "Enfeksiyöz Hastalıklar",
-            5: "İlaç Geliştirme",
-            6: "Kanser Araştırması",
-            7: "Nöroloji ve Beyin",
-            8: "Kardiyoloji",
-            9: "Metabolik Hastalıklar",
-            10: "COVID-19 ve Pandemi",
-            11: "Veri Tabanları",
-            12: "Görüntü İşleme",
-            13: "Terapötik Yaklaşımlar",
-            14: "Epidemiyoloji"
-        }
+
         
         for i, topic in enumerate(self.topics):
-            theme_name = theme_names.get(i, f"Tema {i}")
+            theme_name = " / ".join(topic["words"][:3])
             keywords = ", ".join(topic['words'][:5])
             report.append(
                 f"| {i+1} | {theme_name} | {topic['doc_count']} | "
@@ -268,12 +234,12 @@ class HealthTopicModeler:
             )
         
         # Zamansal trendler
-        report.append("\n## 📈 ZAMANSAL TRENDLER (2010-2026)\n\n")
+        report.append("\n## 📈 ZAMANSAL TRENDLER\n\n")
         report.append("Yıllara göre en yüksek araştırma yoğunluğu:\n\n")
         
         trends = self.temporal_analysis()
         for year in sorted(trends.keys())[-5:]:  # Son 5 yıl
-            report.append(f"- **{int(year)}**: {len(trends[year])} makale\n")
+            report.append(f"- **{int(year)}**: {sum(trends[year].values())} makale\n")
         
         # Araştırma boşlukları
         report.append("\n## 🔍 ARAŞTIRMA BOŞLUKLARI\n\n")
@@ -303,7 +269,7 @@ class HealthTopicModeler:
             output_dir: Çıktı dizini (parent dizinine göre)
         """
         # Parent dizinine git
-        output_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", output_dir)
+        output_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), output_dir)
         os.makedirs(output_dir, exist_ok=True)
         
         print(f"\n   💾 Çıktı dizini: {os.path.abspath(output_dir)}")

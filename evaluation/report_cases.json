@@ -1,0 +1,10 @@
+{
+  "selection_rule":"First three factual assertions in each generated report; recommendations and generic limitations excluded. Preliminary assistant review is not expert validation.",
+  "cases":[
+    {"id":"r01","query_id":"q01","topic":"machine learning mammography breast cancer detection","n_papers":3},
+    {"id":"r02","query_id":"q03","topic":"GLP-1 receptor agonists cardiovascular outcomes obesity","n_papers":3},
+    {"id":"r03","query_id":"q10","topic":"home telerehabilitation after stroke motor recovery","n_papers":3},
+    {"id":"r04","query_id":"q12","topic":"postpartum depression screening primary care","n_papers":3},
+    {"id":"r05","query_id":"q17","topic":"hospital antimicrobial stewardship antibiotic resistance infections","n_papers":3}
+  ]
+}

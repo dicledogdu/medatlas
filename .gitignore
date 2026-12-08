@@ -44,6 +44,8 @@ Thumbs.db
 
 # Environment variables
 .env
+.env.*
+!.env.example
 .env.local
 .env.*.local
 
@@ -68,3 +70,16 @@ htmlcov/
 # IDE specific
 *.sublime-project
 *.sublime-workspace
+
+# Downloaded embedding models
+model_cache/
+
+# Coverage reports
+coverage.xml
+coverage.json
+
+# Local evaluation excerpts and machine judgments
+evaluation/runs/
+
+# Temporary starter build database (never release)
+data/starter/build.sqlite3*

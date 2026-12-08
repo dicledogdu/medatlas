@@ -12,6 +12,8 @@ from abc import ABC, abstractmethod
 from typing import List, Dict, Optional, Any, Tuple
 from enum import Enum
 import logging
+import os
+import json
 import numpy as np
 
 
@@ -159,14 +161,17 @@ class PluginManager:
             raise ValueError(f"Embedding provider bulunamadı: {name}")
         
         # Cache kontrolü
-        cache_key = f"embedding_{name}"
+        cache_key = f"embedding_{name}_{json.dumps(kwargs, sort_keys=True, default=str)}"
         if cache_key in cls._instances:
+            cls._instances[f"embedding_{name}"] = cls._instances[cache_key]
+            cls._current_embedding = name
             return cls._instances[cache_key]
         
         # Yeni provider oluştur
         provider_class = cls._embedding_providers[name]
         provider = provider_class(**kwargs)
         cls._instances[cache_key] = provider
+        cls._instances[f"embedding_{name}"] = provider
         cls._current_embedding = name
         
         logging.getLogger("PluginManager").info(f"🔢 Embedding provider yüklendi: {name}")
@@ -182,14 +187,17 @@ class PluginManager:
             raise ValueError(f"LLM provider bulunamadı: {name}")
         
         # Cache kontrolü
-        cache_key = f"llm_{name}"
+        cache_key = f"llm_{name}_{json.dumps(kwargs, sort_keys=True, default=str)}"
         if cache_key in cls._instances:
+            cls._instances[f"llm_{name}"] = cls._instances[cache_key]
+            cls._current_llm = name
             return cls._instances[cache_key]
         
         # Yeni provider oluştur
         provider_class = cls._llm_providers[name]
         provider = provider_class(**kwargs)
         cls._instances[cache_key] = provider
+        cls._instances[f"llm_{name}"] = provider
         cls._current_llm = name
         
         logging.getLogger("PluginManager").info(f"🤖 LLM provider yüklendi: {name}")
@@ -307,7 +315,9 @@ class OllamaLLMProvider(AbstractLLMProvider):
     (Opsiyonel - Ollama servisi çalışıyor ise)
     """
     
-    def __init__(self, model_name: str = "mistral", base_url: str = "http://localhost:11434"):
+    def __init__(self, model_name: str = None, base_url: str = None):
+        model_name = model_name or os.getenv("OLLAMA_MODEL", "qwen3:4b-instruct")
+        base_url = base_url or os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
         super().__init__(model_name, max_tokens=512)
         self.base_url = base_url
         try:
@@ -328,7 +338,8 @@ class OllamaLLMProvider(AbstractLLMProvider):
                 json={
                     "model": self.model_name,
                     "prompt": prompt,
-                    "temperature": temperature,
+                    "options": {"temperature": temperature, "num_predict": self.max_tokens},
+                    "think": False,
                     "stream": False
                 },
                 timeout=60
@@ -348,7 +359,9 @@ class OllamaLLMProvider(AbstractLLMProvider):
     def is_available(self) -> Tuple[bool, str]:
         try:
             response = self.requests.get(f"{self.base_url}/api/tags", timeout=5)
-            return response.status_code == 200, "Ollama servisi çalışıyor"
+            models = [item["name"] for item in response.json().get("models", [])] if response.status_code == 200 else []
+            available = self.model_name in models or (":" not in self.model_name and self.model_name + ":latest" in models)
+            return available, "Ollama modeli hazır" if available else "Seçili Ollama modeli bulunamadı"
         except Exception as e:
             return False, f"Ollama servisi erişilemiyor: {str(e)}"
 

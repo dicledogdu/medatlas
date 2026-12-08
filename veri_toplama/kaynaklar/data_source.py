@@ -238,12 +238,19 @@ class MultiSourceAggregator:
         all_papers = []
         metrics = {}
         
-        papers_per_source = limit // len(self.sources)
+        if limit < 0:
+            raise ValueError("limit must be non-negative")
+        if not self.sources or limit == 0:
+            return [], {}
+        papers_per_source, remainder = divmod(limit, len(self.sources))
         
-        for source in self.sources:
+        for index, source in enumerate(self.sources):
+            quota = papers_per_source + (1 if index < remainder else 0)
+            if quota == 0:
+                continue
             try:
                 self.logger.info(f"⏳ {source.source_name}'den veriler çekiliyor...")
-                papers = source.fetch_papers(query, limit=papers_per_source)
+                papers = source.fetch_papers(query, limit=quota)
                 all_papers.extend(papers)
                 metrics[source.source_name] = source.get_metrics()
                 self.logger.info(f"✅ {source.source_name}: {len(papers)} makale")
@@ -263,10 +270,14 @@ class MultiSourceAggregator:
         
         for paper in papers:
             # DOI varsa onu kullan, yoksa title kullan
-            key = paper.doi if paper.doi else paper.title.lower().strip()
-            
-            if key not in seen:
-                seen.add(key)
+            title = " ".join(paper.title.casefold().split())
+            doi = (paper.doi or "").lower().strip().removeprefix("https://doi.org/")
+            keys = {"title:" + title}
+            if doi:
+                keys.add("doi:" + doi)
+            duplicate = bool(keys & seen)
+            seen.update(keys)
+            if not duplicate:
                 unique.append(paper)
         
         return unique
