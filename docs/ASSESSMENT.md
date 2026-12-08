@@ -84,3 +84,19 @@ the installation. This used the existing Python environment on macOS, not a newl
 provisioned Windows/Linux machine. Seventy Python and five JavaScript tests pass,
 including checksum/rights/vector rejection and existing-corpus preservation.
 See data/README.md for source, per-record attribution and license limitations.
+
+## Private release follow-up
+
+MIT was explicitly selected by the owner. A verified full local Git bundle was
+created before authorizing/replaying history cleanup. All reachable Git blobs and
+commit metadata were checked for the removed contact; the current pattern scan
+has no historical contact fingerprints. GitHub still resolves an old SHA, so
+complete service-side erasure has not been claimed and the repository stays
+private. A support-request draft was prepared for the owner, not submitted.
+GitHub Support determines eligibility for retained-object removal. Old clones
+should not push the prior history back into the cleaned repository.
+
+The updated full environment audit still reports five entries representing four
+unique Chroma advisories, without scanner-provided fixed versions. Embedded-only
+reachability and fixed/pinned model configuration remain the supported scope;
+these findings were assessed, not patched upstream.

@@ -14,16 +14,21 @@ The repository remains private until its owner resolves the outstanding decision
 - [x] New dependencies tested in a separate environment with an index copy.
 - [x] Embedding numerical compatibility sampled before any index upgrade.
 - [x] Final adopted environment, full regression suite and live checks recorded.
-- [ ] Remote CI checked on the exact private release commit.
+- GitHub CI checks each private `main` update on Python 3.11–3.13.
+  The [latest Actions result](https://github.com/dicledogdu/tubitak/actions/workflows/tests.yml)
+  is the verification record for the published commit, rather than a stale checkbox.
 
 ## Owner decisions and evidence gates
 
 - [x] Owner selected MIT; LICENSE added. Third-party data/model rights remain separate.
-- [ ] Review contact information present in earlier Git history. The current
-      source uses environment configuration; past blobs may still expose contact
-      details when the repository becomes public. No history was rewritten.
-- [ ] Review the explicit embedded-Chroma security assessment and recheck upstream
-      advisories. Do not describe unresolved scanner findings as patched.
+- [x] Owner authorized cleanup; reachable branch history was rewritten after
+      a verified local backup. Personal contact removed from reachable objects.
+- [ ] GitHub still resolves an old commit by SHA; assess retained/cached objects
+      with GitHub Support before claiming complete erasure. No support request
+      was sent automatically. Keep the repository private pending resolution.
+- [x] Rechecked upstream/advisory scanner findings and supported embedded-Chroma
+      configuration; four unique unresolved advisories remain documented in
+      SECURITY.md. No Chroma HTTP service or model-selection API is exposed.
 - [ ] Have independent domain reviewers grade the blinded retrieval candidates.
 - [ ] Have a domain reviewer assess sampled report claims against their sources.
 - [ ] Run and record at least three real usability sessions.
