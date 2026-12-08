@@ -5,8 +5,9 @@
 English is the default for fresh browser profiles, API requests and reports.
 Existing explicit language preferences are respected; optional Turkish remains.
 The README is English. Article content remains in the original language.
-The repository remains private. This assessment records the local baseline;
-private release/CI progress is tracked separately.
+This assessment records the baseline taken while the repository was private.
+The owner later approved public sharing under the name `dicledogdu/medatlas`;
+see the release checklist for the accepted scope and limitations.
 
 ## Software verification
 
@@ -91,8 +92,8 @@ MIT was explicitly selected by the owner. A verified full local Git bundle was
 created before authorizing/replaying history cleanup. All reachable Git blobs and
 commit metadata were checked for the removed contact; the current pattern scan
 has no historical contact fingerprints. GitHub still resolves an old SHA, so
-complete service-side erasure has not been claimed and the repository stays
-private. A support-request draft was prepared for the owner, not submitted.
+complete service-side erasure has not been claimed. The owner subsequently
+accepted residual contact visibility and approved public sharing. A support-request draft was prepared for the owner, not submitted.
 GitHub Support determines eligibility for retained-object removal. Old clones
 should not push the prior history back into the cleaned repository.
 

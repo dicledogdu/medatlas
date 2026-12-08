@@ -4,9 +4,9 @@
 
 MedAtlas collects article metadata and abstracts, retrieves related studies,
 and generates source-linked research summaries with a local Ollama model.
-Developed within TÜBİTAK 2209-A. Repository: `dicledogdu/tubitak`.
+Developed within TÜBİTAK 2209-A. Repository: `dicledogdu/medatlas`.
 
-**Status:** research prototype undergoing pre-publication assessment.
+**Status:** experimental research prototype for local use.
 English is the default interface and report language; Turkish remains available.
 Paper titles and abstracts stay in their original language.
 
@@ -38,8 +38,8 @@ This application is designed for local use, not an exposed multi-user service.
 ## Install
 
 ```bash
-git clone https://github.com/dicledogdu/tubitak.git
-cd tubitak
+git clone https://github.com/dicledogdu/medatlas.git
+cd medatlas
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip setuptools

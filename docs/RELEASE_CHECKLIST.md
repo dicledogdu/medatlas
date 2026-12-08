@@ -1,7 +1,8 @@
 # Pre-publication checklist
 
-This is a reviewable release preparation record, not authorization to publish.
-The repository remains private until its owner resolves the outstanding decisions.
+This record documents release preparation. The owner approved MIT licensing,
+accepted the residual historical contact visibility and authorized public sharing
+as an experimental local research prototype.
 
 ## Engineering gates
 
@@ -14,8 +15,8 @@ The repository remains private until its owner resolves the outstanding decision
 - [x] New dependencies tested in a separate environment with an index copy.
 - [x] Embedding numerical compatibility sampled before any index upgrade.
 - [x] Final adopted environment, full regression suite and live checks recorded.
-- GitHub CI checks each private `main` update on Python 3.11–3.13.
-  The [latest Actions result](https://github.com/dicledogdu/tubitak/actions/workflows/tests.yml)
+- GitHub CI checks each `main` update on Python 3.11–3.13.
+  The [latest Actions result](https://github.com/dicledogdu/medatlas/actions/workflows/tests.yml)
   is the verification record for the published commit, rather than a stale checkbox.
 
 ## Owner decisions and evidence gates
@@ -23,9 +24,9 @@ The repository remains private until its owner resolves the outstanding decision
 - [x] Owner selected MIT; LICENSE added. Third-party data/model rights remain separate.
 - [x] Owner authorized cleanup; reachable branch history was rewritten after
       a verified local backup. Personal contact removed from reachable objects.
-- [ ] GitHub still resolves an old commit by SHA; assess retained/cached objects
-      with GitHub Support before claiming complete erasure. No support request
-      was sent automatically. Keep the repository private pending resolution.
+- [x] GitHub may retain old SHA-addressed commits. The owner accepted residual
+      email visibility; complete service-side erasure is not claimed. The support
+      request remained a draft and was not sent.
 - [x] Rechecked upstream/advisory scanner findings and supported embedded-Chroma
       configuration; four unique unresolved advisories remain documented in
       SECURITY.md. No Chroma HTTP service or model-selection API is exposed.
